@@ -1,4 +1,4 @@
-# hash:sha256:0a35dc590d3758a19de6c94b40e3d86fb56f469fd4907a8f7a83640a9e6ef692
+# hash:sha256:e2f054cb0272c70498b17c3d71fe867a5e470a1a52c78b6edd707ff93151aaac
 ARG REGISTRY_HOST
 FROM $REGISTRY_HOST/codeocean/py-r:python3.10.12-R4.2.3-IRkernel-ubuntu22.04
 
@@ -16,7 +16,7 @@ RUN apt-get update \
         openssl=3.0.2-0ubuntu1.17 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN mamba install -y \
+RUN mamba install -y --channel=conda-forge --channel=bioconda \
         'adjusttext 0.7.3.1' \
         boto3==1.34.34 \
         fastparquet==2024.5.0 \
