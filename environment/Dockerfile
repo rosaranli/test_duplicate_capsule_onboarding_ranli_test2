@@ -1,4 +1,4 @@
-# hash:sha256:f9e1362b0b80f344b9925493b0210ad5c77f112ad61528d2044abda64a420280
+# hash:sha256:0a35dc590d3758a19de6c94b40e3d86fb56f469fd4907a8f7a83640a9e6ef692
 ARG REGISTRY_HOST
 FROM $REGISTRY_HOST/codeocean/py-r:python3.10.12-R4.2.3-IRkernel-ubuntu22.04
 
@@ -10,6 +10,11 @@ ARG AWS_SECRET_ACCESS_KEY
 ARG GIT_ASKPASS
 ARG GIT_ACCESS_TOKEN
 COPY git-askpass /
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        openssl=3.0.2-0ubuntu1.17 \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN mamba install -y \
         'adjusttext 0.7.3.1' \
@@ -35,7 +40,7 @@ RUN pip3 install -U --no-cache-dir \
 ARG RCACHE_OPTIONS
 RUN echo $RCACHE_OPTIONS >> $(Rscript -e 'cat(R.home())')/etc/Rprofile.site
 RUN Rscript -e 'remotes::install_version("Hmisc", "5.1-3")' \
-    && Rscript -e 'remotes::install_version("arrow", "17.0.0.1")' \
+    && Rscript -e 'remotes::install_version("arrow", "14.0.0.2")' \
     && Rscript -e 'remotes::install_version("cowplot", "1.1.3")' \
     && Rscript -e 'remotes::install_version("ggplot2", "3.5.1")' \
     && Rscript -e 'remotes::install_version("ggrepel", "0.9.5")' \
